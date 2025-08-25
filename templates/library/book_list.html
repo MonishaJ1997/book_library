@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Book Library</title></head>
+<body>
+  <h1>Book Library</h1>
+  <p><a href="{% url 'book_create' %}">+ Add Book</a></p>
+
+  <ul>
+    {% for book in books %}
+      <li>
+        <a href="{% url 'book_detail' book.id %}">{{ book.title }}</a>
+        — {{ book.author }} ({{ book.genre }})
+        {% if book.is_available %} ✅ Available {% else %} ❌ Not Available {% endif %}
+        | <a href="{% url 'book_edit' book.id %}">Edit</a>
+        | <a href="{% url 'book_delete' book.id %}">Delete</a>
+      </li>
+    {% empty %}
+      <li>No books yet.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
